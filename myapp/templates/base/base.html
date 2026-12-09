@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+  {% load static %}
+  <!-- header files -->
+
+
+  {% include 'base/header.html' %}
+  <!-- header files -->
+  {% include 'base/navbar.html' %}
+  <body class="goto-here">
+
+		<!-- header and nav start-->
+   
+
+    {% block content %}
+
+    {% endblock %}
+
+    <!-- footer -->
+    {% include 'base/footer.html' %}
+    <!-- footer -->
+
+
+
+  <!-- js files -->
+  {% include 'base/js.html' %}
+  <!-- js files -->
+
+  </body>
+</html>

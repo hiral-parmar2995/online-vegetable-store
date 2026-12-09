@@ -1,0 +1,81 @@
+{% load static %}   
+
+<!-- jQuery and Bootstrap 4 -->
+<script src="{% static 'plugins/jquery/jquery.min.js' %}"></script>
+<script src="{% static 'plugins/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+
+<!-- DataTables & Plugins -->
+<script src="{% static 'plugins/datatables/jquery.dataTables.min.js' %}"></script>
+<script src="{% static 'plugins/datatables-bs4/js/dataTables.bootstrap4.min.js' %}"></script>
+<script src="{% static 'plugins/datatables-responsive/js/dataTables.responsive.min.js' %}"></script>
+<script src="{% static 'plugins/datatables-buttons/js/dataTables.buttons.min.js' %}"></script>
+<script src="{% static 'plugins/jszip/jszip.min.js' %}"></script>
+<script src="{% static 'plugins/pdfmake/pdfmake.min.js' %}"></script>
+<script src="{% static 'plugins/pdfmake/vfs_fonts.js' %}"></script>
+
+<!-- Chart.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- AdminLTE -->
+<script src="{% static 'dist/js/adminlte.min.js' %}"></script>
+
+
+<script>
+  $(function () {
+    // DataTables initialization
+    $("#example1").DataTable({
+      responsive: true,
+      lengthChange: false,
+      autoWidth: false,
+      buttons: ["copy", "csv", "excel", "pdf", "print", "colvis"]
+    }).buttons().container().appendTo('#example1_wrapper .col-md-6:eq(0)');
+    
+    $('#example2').DataTable({
+      paging: true,
+      lengthChange: false,
+      searching: false,
+      ordering: true,
+      info: true,
+      autoWidth: false,
+      responsive: true,
+    });
+
+    // Chart.js configurations for different chart types
+    // Area Chart
+    const areaChartCanvas = $('#areaChart').get(0).getContext('2d');
+    const areaChartData = { /*... data omitted for brevity ...*/ };
+    const areaChartOptions = { /*... options omitted for brevity ...*/ };
+    new Chart(areaChartCanvas, { type: 'line', data: areaChartData, options: areaChartOptions });
+
+    // Line Chart
+    const lineChartCanvas = $('#lineChart').get(0).getContext('2d');
+    const lineChartData = $.extend(true, {}, areaChartData);
+    lineChartData.datasets[0].fill = false;
+    lineChartData.datasets[0].borderColor = '#3c8dbc';
+    lineChartData.datasets[1].fill = false;
+    lineChartData.datasets[1].borderColor = '#f56954';
+    new Chart(lineChartCanvas, { type: 'line', data: lineChartData, options: areaChartOptions });
+
+    // Bar Chart
+    const barChartCanvas = $('#barChart').get(0).getContext('2d');
+    const barChartData = { /*... data omitted for brevity ...*/ };
+    const barChartOptions = { /*... options omitted for brevity ...*/ };
+    new Chart(barChartCanvas, { type: 'bar', data: barChartData, options: barChartOptions });
+
+    // Donut Chart
+    const donutChartCanvas = $('#donutChart').get(0).getContext('2d');
+    const donutData = { /*... data omitted for brevity ...*/ };
+    const donutOptions = { maintainAspectRatio: false, responsive: true };
+    new Chart(donutChartCanvas, { type: 'doughnut', data: donutData, options: donutOptions });
+
+    // Pie Chart
+    const pieChartCanvas = $('#pieChart').get(0).getContext('2d');
+    new Chart(pieChartCanvas, { type: 'pie', data: donutData, options: donutOptions });
+
+    // Stacked Bar Chart
+    const stackedBarChartCanvas = $('#stackedBarChart').get(0).getContext('2d');
+    const stackedBarChartData = { /*... data omitted for brevity ...*/ };
+    const stackedBarChartOptions = { /*... options omitted for brevity ...*/ };
+    new Chart(stackedBarChartCanvas, { type: 'bar', data: stackedBarChartData, options: stackedBarChartOptions });
+  });
+</script>

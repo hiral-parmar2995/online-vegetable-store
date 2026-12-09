@@ -1,0 +1,108 @@
+{% extends 'base/base.html' %}
+{% load static %}
+
+{% block content %}
+    <div class="hero-wrap hero-bread" style="background-image: url({% static 'images/bg_1.jpg' %});">
+        <div class="container">
+            <div class="row no-gutters slider-text align-items-center justify-content-center">
+                <div class="col-md-9 ftco-animate text-center">
+                    <p class="breadcrumbs"><span class="mr-2"><a href="{% url 'index' %}">Home</a></span> <span>Checkout</span></p>
+                    <h1 class="mb-0 bread">Checkout</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section class="ftco-section">
+		<div class="container">
+		  <div class="row justify-content-center">
+			<div class="col-xl-7 ftco-animate">
+				<center><h3>Your Total Amount IS :  <span id="cart-subtotal">${{ total_price }}</span></h3></center>
+				<hr>
+				<form action="{% url 'checkout_view' %}" method="POST" class="billing-form">
+					{% csrf_token %}
+
+				<center>	<h3 class="mb-4 billing-heading">Billing Details</h3></center>
+					<div class="row align-items-end">
+						<div class="col-md-6">
+							<div class="form-group">
+								<label for="firstname">First Name</label>
+								{{ form.first_name }}
+							</div>
+						</div>
+						<div class="col-md-6">
+							<div class="form-group">
+								<label for="lastname">Last Name</label>
+								{{ form.last_name }}
+							</div>
+						</div>
+						<div class="w-100"></div>
+						<div class="col-md-12">
+							<div class="form-group">
+								<label for="country">State / Country</label>
+								{{ form.state }} <!-- Assuming you meant to refer to the 'state' field -->
+							</div>
+						</div>
+						<div class="w-100"></div>
+						<div class="col-md-6">
+							<div class="form-group">
+								<label for="streetaddress">Street Address</label>
+								{{ form.address }}
+							</div>
+						</div>
+						<div class="col-md-6">
+							<div class="form-group">
+								<label for="towncity">Town / City</label>
+								{{ form.city }}
+							</div>
+						</div>
+						<div class="col-md-6">
+							<div class="form-group">
+								<label for="postcodezip">Postcode / ZIP *</label>
+								{{ form.zip_code }}
+							</div>
+						</div>
+						<div class="col-md-6">
+							<div class="form-group">
+								<label for="phone">Phone</label>
+								{{ form.phone }}
+							</div>
+						</div>
+						<div class="col-md-6">
+							<div class="form-group">
+								<label for="email">Email Address</label>
+								{{ form.email }}
+							</div>
+						</div>
+					</div>
+					<!-- Cart total section -->
+					
+				</hr>
+							<div class="col-md-12">
+								<div class="cart-detail p-3 p-md-4">
+									<h3 class="billing-heading mb-4">Payment Method</h3>
+									<div class="form-group">
+										<div class="col-md-12">
+											<div class="radio">
+											   <label><input type="radio" name="optradio" class="mr-2"> COD [CASH ON DELIVERY]</label>
+											</div>
+										</div>
+									</div>
+									<div class="form-group">
+										<div class="col-md-12">
+											<div class="checkbox">
+												<label><input type="checkbox" value="" class="mr-2" required> I have read and accept the terms and conditions</label>
+											</div>
+										</div>
+									</div>
+									<button type="submit" class="btn btn-primary py-3 px-4">Place an Order</button>
+								</div>
+							</div>
+						</div>
+					</div>
+				</form>
+				
+		  </div>
+		</div>
+	  </section> <!-- .section -->
+{% endblock %}

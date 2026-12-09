@@ -1,0 +1,220 @@
+{% extends 'base/base.html' %}
+{% load static %}
+
+{% block content %}
+
+
+    <section id="home-section" class="hero">
+		  <div class="home-slider owl-carousel">
+	      <div class="slider-item" style="background-image: url(static/images/bg_1.jpg);">
+	      	<div class="overlay"></div>
+	        <div class="container">
+	          <div class="row slider-text justify-content-center align-items-center" data-scrollax-parent="true">
+
+	            <div class="col-md-12 ftco-animate text-center">
+	              <h1 class="mb-2">We serve Fresh Vegestables &amp; Fruits</h1>
+	              <h2 class="subheading mb-4">We deliver organic vegetables &amp; fruits</h2>
+	              <p><a href="#" class="btn btn-primary">View Details</a></p>
+	            </div>
+
+	          </div>
+	        </div>
+	      </div>
+
+	      <div class="slider-item" style="background-image: url(static/images/bg_2.jpg);">
+	      	<div class="overlay"></div>
+	        <div class="container">
+	          <div class="row slider-text justify-content-center align-items-center" data-scrollax-parent="true">
+
+	            <div class="col-sm-12 ftco-animate text-center">
+	              <h1 class="mb-2">100% Fresh &amp; Organic Foods</h1>
+	              <h2 class="subheading mb-4">We deliver organic vegetables &amp; fruits</h2>
+	              <p><a href="#" class="btn btn-primary">View Details</a></p>
+	            </div>
+
+	          </div>
+	        </div>
+	      </div>
+	    </div>
+    </section>
+
+    <section class="ftco-section">
+			<div class="container">
+				<div class="row no-gutters ftco-services">
+          <div class="col-md-3 text-center d-flex align-self-stretch ftco-animate">
+            <div class="media block-6 services mb-md-0 mb-4">
+              <div class="icon bg-color-1 active d-flex justify-content-center align-items-center mb-2">
+            		<span class="flaticon-shipped"></span>
+              </div>
+              <div class="media-body">
+                <h3 class="heading">Free Shipping</h3>
+                <span>On order over $100</span>
+              </div>
+            </div>      
+          </div>
+          <div class="col-md-3 text-center d-flex align-self-stretch ftco-animate">
+            <div class="media block-6 services mb-md-0 mb-4">
+              <div class="icon bg-color-2 d-flex justify-content-center align-items-center mb-2">
+            		<span class="flaticon-diet"></span>
+              </div>
+              <div class="media-body">
+                <h3 class="heading">Always Fresh</h3>
+                <span>Product well package</span>
+              </div>
+            </div>    
+          </div>
+          <div class="col-md-3 text-center d-flex align-self-stretch ftco-animate">
+            <div class="media block-6 services mb-md-0 mb-4">
+              <div class="icon bg-color-3 d-flex justify-content-center align-items-center mb-2">
+            		<span class="flaticon-award"></span>
+              </div>
+              <div class="media-body">
+                <h3 class="heading">Superior Quality</h3>
+                <span>Quality Products</span>
+              </div>
+            </div>      
+          </div>
+          <div class="col-md-3 text-center d-flex align-self-stretch ftco-animate">
+            <div class="media block-6 services mb-md-0 mb-4">
+              <div class="icon bg-color-4 d-flex justify-content-center align-items-center mb-2">
+            		<span class="flaticon-customer-service"></span>
+              </div>
+              <div class="media-body">
+                <h3 class="heading">Support</h3>
+                <span>24/7 Support</span>
+              </div>
+            </div>      
+          </div>
+        </div>
+			</div>
+		</section>
+
+		<section class="ftco-section ftco-category ftco-no-pt">
+			<div class="container">
+				<div class="row">
+					<div class="col-md-8">
+						<div class="row">
+							<div class="col-md-6 order-md-last align-items-stretch d-flex">
+								<div class="category-wrap-2 ftco-animate img align-self-stretch d-flex" style="background-image: url(static/images/category.jpg);">
+									<div class="text text-center">
+										<h2>Vegetables</h2>
+										<p>Protect the health of every home</p>
+										<p><a href="{% url 'shop' %}" class="btn btn-primary">Shop now</a></p>
+									</div>
+								</div>
+							</div>
+							<div class="col-md-6">
+								<div class="category-wrap ftco-animate img mb-4 d-flex align-items-end" style="background-image: url(static/images/category-1.jpg);">
+									<div class="text px-3 py-1">
+                    <h2 class="mb-0">
+                      <a href="{% url 'category_view' 'Vegetable' %}">Vegetables</a>
+                  </h2>
+									</div>
+								</div>
+								<div class="category-wrap ftco-animate img d-flex align-items-end" style="background-image: url(static/images/category-2.jpg);">
+									<div class="text px-3 py-1">
+									  <h2 class="mb-0">
+                      <a href="{% url 'category_view' 'Fruit' %}">Fruits</a>
+                  </h2>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div class="col-md-4">
+						<div class="category-wrap ftco-animate img mb-4 d-flex align-items-end" style="background-image: url(static/images/category-3.jpg);">
+							<div class="text px-3 py-1">
+							  <h2 class="mb-0">
+                  <a href="{% url 'category_view' 'Juices' %}">Juices</a>
+              </h2>
+							</div>		
+						</div>
+						<div class="category-wrap ftco-animate img d-flex align-items-end" style="background-image: url(static/images/category-4.jpg);">
+							<div class="text px-3 py-1">
+                <h2 class="mb-0">
+                <a href="{% url 'category_view' 'Drieds' %}">Drieds</a>
+              </h2>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+    <section class="ftco-section">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-md-10 mb-5 text-center">
+            <input type="text" id="product-search" class="form-control" placeholder="Search for products...">
+          </div>
+        </div>
+        <div class="row" id="product-list">
+          {% for order in orders %}
+          <div class="col-md-6 col-lg-3 ftco-animate product-item" data-category="{{ order.category }}" data-name="{{ order.fname|lower }}">
+            <div class="product">
+              
+              <a href="{% url 'single_pro' order.oid %}">
+                {% if order.image %}
+              <img class="img-fluid" src="{{ order.image.url }}" alt="{{ order.fname }}">
+                {% else %}
+                  <img class="img-fluid" src="{% static 'default_image.jpg' %}" alt="Default Image">
+                
+                {% endif %}
+                <div class="overlay"></div>
+              </a>
+              <div class="text py-3 pb-4 px-3 text-center">
+               
+                <h3>
+                  <h3>
+                    {% if order.oid %}
+                      <a href="{% url 'single_pro' order.oid %}">{{ order.fname }}</a>
+                    {% else %}
+                      {{ order.fname }}
+                    {% endif %}
+                  </h3>
+                </h3>
+                <div class="d-flex">
+                  <div class="pricing">
+                    <p class="price">
+                      {% if order.price > 100 %}
+                      {% with discounted_price=order.price|add:"-20" %}
+                          <span class="price-dc">${{ order.price|floatformat:2 }}</span> <!-- Original Price -->
+                          <span class="price-sale">${{ discounted_price|floatformat:2 }}</span> <!-- Discounted Price -->
+                      {% endwith %}
+                  {% else %}
+                      <span>${{ order.price|floatformat:2 }}</span> <!-- Regular Price -->
+                  {% endif %}
+                  
+                    </p>
+                  </div>
+                </div>
+              </div>
+              
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+    
+  
+    <script>
+      document.getElementById('product-search').addEventListener('keyup', function() {
+        let query = this.value.toLowerCase();
+        let products = document.querySelectorAll('.product-item');
+    
+        products.forEach(function(product) {
+          let productName = product.getAttribute('data-name').toLowerCase();
+          let productCategory = product.getAttribute('data-category').toLowerCase();
+          
+          if (productName.includes(query) || productCategory.includes(query)) {
+            product.style.display = 'block';
+          } else {
+            product.style.display = 'none';
+          }
+        });
+      });
+    </script>
+    
+
+  {% endblock %}

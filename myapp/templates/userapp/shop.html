@@ -1,0 +1,22 @@
+<!-- In templates/demoapp/shop.html -->
+
+{% load custom_filters %}
+
+{% for order in orders %}
+    <!-- Other HTML code -->
+    <div class="text py-3 pb-4 px-3 text-center">
+        <h3><a href="#">{{ order.fname }}</a></h3>
+        <div class="d-flex">
+            <div class="pricing">
+                <p class="price">
+                    {% if order.price < 100 %}
+                        <span class="mr-2 price-dc">${{ order.price }}</span>
+                        <span class="price-sale">${{ order.price|multiply:0.7 }}</span> <!-- Example discount -->
+                    {% else %}
+                        <span>${{ order.price }}</span>
+                    {% endif %}
+                </p>
+            </div>
+        </div>
+    </div>
+{% endfor %}

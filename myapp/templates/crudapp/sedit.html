@@ -1,0 +1,86 @@
+{% extends 'base2/base.html' %}
+{% load static %}
+
+{% block content %}
+  <!-- Content Wrapper. Contains page content -->
+  <div class="content-wrapper">
+    <!-- Content Header (Page header) -->
+    <section class="content-header">
+      <div class="container-fluid">
+        <div class="row mb-2">
+          <div class="col-sm-6">
+            <h1>Product Edit</h1>
+          </div>
+          <div class="col-sm-6">
+            <ol class="breadcrumb float-sm-right">
+              <li class="breadcrumb-item"><a href="#">Home</a></li>
+              <li class="breadcrumb-item active">Edit</li>
+            </ol>
+          </div>
+        </div>
+      </div><!-- /.container-fluid -->
+    </section>
+    <!-- Main content -->
+    <section class="content">
+        <div class="container-fluid">
+          <div class="row">
+            <div class="col-12">
+          
+              <div class="card">
+               
+                <!-- /.card-header -->
+                <div class="card-body">
+                  <table id="example1" class="table table-bordered table-striped">
+                    <thead>
+                      <tr>
+                        <th scope="col">Order ID</th>
+                        <th scope="col">Image</th>
+                        <th scope="col">Product_Name</th>
+                        <th scope="col">Product_palce</th>
+                        <th scope="col">Price</th>
+                        <th scope="col">Category</th>
+                        <th scope="col">Update</th>
+                        <th scope="col">Delete</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {% for i in obj %}
+                        <tr>
+                            <td>{{i.oid}}</td>
+                       <td><img src="/media/{{i.image}}" width="50px" height="50px"></td>
+                            <td>{{i.fname}}</td>
+                            <td>{{i.lname}}</td>
+                            <td>{{i.price}}</td>
+                            <td>{{i.category}}</td>
+                            
+                            <td>
+                              <button class="btn btn-primary" style="text: white;">
+                                <a href="{% url 'update_order' i.oid %}" style="color: white; text-decoration: none;">Update</a></button>
+                          </td>
+                          <td>
+                            <button class="btn btn-danger" style="text:white">
+                              <a href="{% url 'delete_order' i.oid %}" style="color: white; text-decoration: none;">Delete</a></button>
+                        </td>
+                        </tr>
+                    {% empty %}
+                      <tr>
+                        <td colspan="8">No orders found</td>
+                      </tr>
+                      {% endfor %}
+                      </tbody>
+                    </tfoot>
+                  </table>
+                </div>
+                <!-- /.card-body -->
+              </div>
+              <!-- /.card -->
+            </div>
+            <!-- /.col -->
+          </div>
+          <!-- /.row -->
+        </div>
+        <!-- /.container-fluid -->
+      </section>
+      <!-- /.content -->
+    </div>
+  {% endblock%}

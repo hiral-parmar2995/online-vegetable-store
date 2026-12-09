@@ -1,0 +1,171 @@
+{% extends 'base/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="hero-wrap hero-bread" style="background-image: url({% static 'images/bg_1.jpg' %});">
+    <!-- header content omitted for brevity -->
+</div>
+
+<section class="ftco-section ftco-cart">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12 ftco-animate">
+                <div class="cart-list">
+                    <table class="table">
+                        <thead class="thead-primary">
+                            <tr class="text-center">
+                                <th>&nbsp;</th>
+                                <th>Product name</th>
+                                <th>Price</th>
+                                <th>Quantity</th>
+                                <th>Total</th>
+                                <th>&nbsp;</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if cart_items %}
+                            {% for item in cart_items %}
+                            <tr class="text-center">
+                                <td class="image-prod">
+                                    <a href="{% url 'single_pro' item.order.oid %}">
+                                        <div class="img" style="background-image:url({{ item.order.image.url }});"></div>
+                                    </a>
+                                </td>
+                                <td class="product-name">
+                                    <h3>{{ item.order.fname }}</h3>
+                                </td>
+                                <td class="total" id="item-total-{{ item.order.oid }}">
+                                    ${{ item.order.price }}
+                                </td>
+                                <td class="quantity">
+                                    <div class="input-group mb-3">
+                                        <button class="quantity-left-minus btn" type="button" data-order-id="{{ item.order.oid }}">-</button>
+                                        <input type="number" name="quantity" class="quantity form-control input-number" value="{{ item.quantity }}" min="1" max="100" data-order-id="{{ item.order.oid }}" data-price="{{ item.order.price }}">
+                                        <button class="quantity-right-plus btn" type="button" data-order-id="{{ item.order.oid }}">+</button>
+                                    </div>
+                                </td>
+                                <td class="total" id="item-total-{{ item.order.oid }}">
+                                    $<span class="item-total" data-order-id="{{ item.order.oid }}">
+                                        {{ item.order.price|floatformat:2 }} <!-- Initial price -->
+                                    </span>
+                                </td>
+                                <td class="product-remove"><a href="{% url 'remove_from_cart' item.order.oid %}"><span class="ion-ios-close"></span></a></td>
+                            </tr>
+                            {% endfor %}
+                            {% else %}
+                            <tr>
+                                <td colspan="5" class="text-center">There is No Product Here!</td>
+                            </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+				</div>
+		  </div>
+	  </div>
+	  <div class="row justify-content-end">
+		  
+		  <div class="col-lg-4 mt-5 cart-wrap ftco-animate">
+			 
+				  
+			
+			
+		 
+			  </div>
+			 
+		  </div>
+		  <div class="col-lg-4 mt-5 cart-wrap ftco-animate">
+			  <div class="cart-total mb-3">
+				  <h3>Cart Totals</h3>
+				  <p class="d-flex">
+					<span>Subtotal</span>
+					<span id="cart-subtotal">${{ total_price }}</span>
+				</p>
+				<p class="d-flex">
+					<span>Delivery</span>
+					<span>${{ delivery_charge }}</span>
+				</p>
+				<p class="d-flex">
+					<span>Discount</span>
+					<span>${{ discount }}</span>
+				</p>
+				<hr>
+				<p class="d-flex total-price">
+					<span>Total</span>
+					<span id="cart-total">${{ total_price_with_delivery }}</span>
+				</p>
+			</div>
+			  <p><a href="{% url 'checkout' %}" class="btn btn-primary py-3 px-4">Proceed to Checkout</a></p>
+		  </div>
+	  </div>
+	  </div>
+</section>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script>
+	$(document).ready(function() {
+		// Update total when quantity changes
+		$('.quantity').change(function() {
+			updateCartTotal($(this));
+		});
+	
+		// Increment quantity
+		$('.quantity-right-plus').click(function(e) {
+			e.preventDefault();
+			var $input = $(this).siblings('.quantity');
+			var currentVal = parseInt($input.val());
+			if (!isNaN(currentVal)) {
+				$input.val(currentVal + 1);
+				updateCartTotal($input);
+			}
+		});
+	
+		// Decrement quantity
+		$('.quantity-left-minus').click(function(e) {
+			e.preventDefault();
+			var $input = $(this).siblings('.quantity');
+			var currentVal = parseInt($input.val());
+			if (!isNaN(currentVal) && currentVal > 1) {
+				$input.val(currentVal - 1);
+				updateCartTotal($input);
+			}
+		});
+	
+		function updateCartTotal($input) {
+			var quantity = $input.val();
+			var orderId = $input.data('order-id');
+			var price = $input.data('price');
+	
+			// Calculate and update item total
+			var itemTotal = (price * quantity).toFixed(2);
+			$('#item-total-' + orderId + ' .item-total').text(itemTotal);
+	
+			// Calculate the new subtotal
+			var newSubtotal = 0;
+	
+			// Loop through all items to calculate the new subtotal
+			$('.item-total').each(function() {
+				newSubtotal += parseFloat($(this).text());
+			});
+	
+			// Update the subtotal and total via AJAX
+			$.ajax({
+				url: '{% url "update_quantity" %}',  // Ensure you have a URL named 'update_quantity'
+				method: 'POST',
+				data: {
+					order_id: orderId,
+					quantity: quantity,
+					csrfmiddlewaretoken: '{{ csrf_token }}'
+				},
+				success: function(response) {
+					// Update subtotal and total in the UI
+					$('#cart-subtotal').text('$' + newSubtotal.toFixed(2));
+					$('#cart-total').text('$' + (newSubtotal + parseFloat('{{ delivery_charge }}')).toFixed(2));
+				},
+				error: function(xhr) {
+					alert('Error updating quantity');
+				}
+			});
+		}
+	});
+	</script>
+{% endblock %}

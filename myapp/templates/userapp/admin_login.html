@@ -1,0 +1,127 @@
+<!-- templates/admin/admin_login.html -->
+ {% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Login</title>
+   <style>
+    /* styles.css */
+
+    /* Basic Reset */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f4;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        padding: 20px; /* Added padding for small screens */
+    }
+    
+    h2 {
+        margin-bottom: 20px;
+        color: #333;
+        text-align: center; /* Center the heading */
+    }
+    
+    form {
+        background: #fff;
+        padding: 30px; /* Increased padding for a more spacious feel */
+        border-radius: 8px; /* More rounded corners */
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); /* Deeper shadow for depth */
+        width: 100%;
+        max-width: 400px; /* Max width for larger screens */
+        transition: transform 0.2s; /* Smooth transition effect */
+    }
+    
+    form:hover {
+        transform: scale(1.02); /* Slightly scale up on hover */
+    }
+    
+    form p {
+        margin-bottom: 20px; /* Increased margin for better spacing */
+        color: #555;
+    }
+    
+    input[type="text"],
+    input[type="password"] {
+        width: 100%;
+        padding: 12px; /* Increased padding for comfort */
+        margin: 5px 0 20px; /* Increased margin for spacing */
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        font-size: 16px; /* Larger font size for readability */
+        transition: border-color 0.3s; /* Smooth border color transition */
+    }
+    
+    input[type="text"]:focus,
+    input[type="password"]:focus {
+        border-color: #007bff; /* Change border color on focus */
+        outline: none; /* Remove default outline */
+    }
+    
+    button {
+        background-color: #007bff;
+        color: white;
+        border: none;
+        padding: 12px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 18px; /* Larger font size for the button */
+        width: 100%;
+        transition: background-color 0.3s, transform 0.2s; /* Smooth transition */
+    }
+    
+    button:hover {
+        background-color: #0056b3; /* Darker blue on hover */
+        transform: translateY(-2px); /* Slight lift effect on hover */
+    }
+    
+    button:active {
+        transform: translateY(0); /* Reset lift effect on click */
+    }
+    
+    p {
+        color: red; /* Error messages in red */
+        font-size: 14px;
+        text-align: center;
+        margin-top: 10px; /* Added margin for spacing */
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 480px) {
+        form {
+            padding: 20px; /* Adjust padding for smaller screens */
+        }
+    
+        h2 {
+            font-size: 24px; /* Adjust heading size */
+        }
+    
+        button {
+            font-size: 16px; /* Adjust button font size */
+        }
+    }
+   </style>
+</head>
+<body>
+   
+    <form method="post">
+      <h2>Admin Login</h2>
+      <hr>
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Login</button>
+    </form>
+    {% for message in messages %}
+        <p>{{ message }}</p>
+    {% endfor %}
+</body>
+</html>

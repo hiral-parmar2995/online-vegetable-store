@@ -1,0 +1,126 @@
+{% extends 'base2/base.html' %}
+{% load static %}
+
+{% block content %}
+    <style>
+        /* Base Styles */
+        body {
+            font-family: Arial, sans-serif; /* Base font family */
+        }
+
+        .form-container {
+            display: flex; /* Flexbox for centering */
+            justify-content: center; /* Center horizontally */
+            align-items: center; /* Center vertically */
+            padding: 20px; /* Padding around the container */
+            margin: 0 auto; /* Centering */
+            max-width: 800px; /* Max width */
+            box-sizing: border-box; /* Include padding in total width */
+        }
+
+        .forms-group {
+            background-color: #ffffff; /* White background */
+            border: 1px solid #ddd; /* Light gray border */
+            border-radius: 8px; /* Rounded corners */
+            padding: 40px; /* Padding for spacious look */
+            margin: 50px 0; /* Margin around the form */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15); /* Shadow effect */
+            transition: box-shadow 0.3s ease; /* Transition for shadow on hover */
+        }
+
+        .forms-group:hover {
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2); /* Darker shadow on hover */
+        }
+
+        .forms-group input[type="text"],
+        .forms-group input[type="email"],
+        .forms-group input[type="file"],
+        .forms-group select {
+            width: 100%; /* Full width inputs */
+            padding: 12px; /* Padding */
+            margin: 10px 0; /* Margin around inputs */
+            border: 1px solid #ccc; /* Light gray border */
+            border-radius: 6px; /* Rounded corners */
+            box-sizing: border-box; /* Include padding and border */
+            transition: border-color 0.3s ease, box-shadow 0.3s ease; /* Focus transition */
+        }
+
+        .forms-group input[type="text"]:focus,
+        .forms-group input[type="email"]:focus,
+        .forms-group input[type="file"]:focus,
+        .forms-group select:focus {
+            border-color: #28a745; /* Green border on focus */
+            box-shadow: 0 0 5px rgba(40, 167, 69, 0.5); /* Glow effect */
+            outline: none; /* Remove default outline */
+        }
+
+        .btn-primary, .btn-success, .btn-danger {
+            background-color: #28a745; /* Default green */
+            color: white; /* White text */
+            border: none; /* No border */
+            padding: 12px 20px; /* Padding */
+            border-radius: 6px; /* Rounded corners */
+            cursor: pointer; /* Pointer cursor */
+            transition: background-color 0.3s ease, transform 0.3s ease; /* Transition */
+            font-weight: bold; /* Bold text */
+            font-size: 16px; /* Larger font size */
+        }
+
+        .btn-primary:hover,
+        .btn-success:hover,
+        .btn-danger:hover {
+            background-color: #218838; /* Darker green on hover */
+            transform: translateY(-2px); /* Slight lift effect */
+        }
+
+        .btn-danger {
+            background-color: #dc3545; /* Red for cancel button */
+        }
+
+        .btn-danger:hover {
+            background-color: #c82333; /* Darker red on hover */
+        }
+    </style>
+</head>
+<body class="hold-transition sidebar-mini layout-fixed">
+<div class="wrapper">
+    <!-- Your Navbar and Sidebar code goes here -->
+
+    <!-- Content Wrapper. Contains page content -->
+    <div class="content-wrapper">
+        <section class="content-header">
+            <div class="container-fluid">
+                <div class="row mb-2">
+                    <div class="col-sm-6">
+                        <h1>Update Order</h1>
+                    </div>
+                    <div class="col-sm-6">
+                        <ol class="breadcrumb float-sm-right">
+                            <li class="breadcrumb-item"><a href="#">Home</a></li>
+                            <li class="breadcrumb-item active">Update Order</li>
+                        </ol>
+                    </div>
+                </div>
+            </div><!-- /.container-fluid -->
+        </section>
+        <section class="content">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="form-container">
+                            <form method="POST" class="forms-group" action="" enctype="multipart/form-data">
+                                {% csrf_token %}
+                                {{ form.as_p }}
+                                <input type="submit" value="Add Order" class="btn btn-success">
+                                <button type="button" class="btn btn-danger" ><a href="{% url 'show_url' %}" >Cancel</a></button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>
+<script src="{% static 'path/to/your/adminlte.min.js' %}"></script> <!-- Add JS includes if needed -->
+
+{% endblock %}
